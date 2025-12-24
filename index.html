@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f9f9f9; }
+        .top-bar {
+            background-color: #e0f2f1;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card {
+            margin: 15px;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .fab {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 30px;
+            text-align: center;
+            line-height: 60px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 9999;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="/profile" class="btn btn-light">👤 Profile</a>
+        <h2>{{ title }}</h2>
+        <a href="/notifications" class="btn btn-light">🔔 Notifications</a>
+    </div>
+
+    <div class="container mt-4">
+        {% block content %}{% endblock %}
+    </div>
+
+    <a href="/new-group" class="fab">+</a>
+
+    {% extends "base.html" %}
+{% block content %}
+<h3>🛠️ Collaboration Workspace</h3>
+<form class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Shared Note</label>
+    <textarea class="form-control" rows="4" placeholder="Write collaborative notes here"></textarea>
+  </div>
+  <button class="btn btn-success">Save Note</button>
+</form>
+
+<h4 class="mt-4">Shared Notes</h4>
+<ul class="list-group">
+  <li class="list-group-item">Meeting agenda for Nov 12</li>
+  <li class="list-group-item">Draft of research paper</li>
+</ul>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3 class="mb-4" style="color:#6a1b9a;">📊 Welcome to GSRA Dashboard, {{ user }}</h3>
+
+  <div class="row">
+    <!-- Reading List -->
+    <div class="col-md-4">
+      <div class="card dashboard-card">
+        <h5 class="card-title">📚 Reading List</h5>
+        <p class="card-text">Track and manage your study materials.</p>
+        <a href="/reading-list" class="btn btn-outline-primary">Open</a>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="col-md-4">
+      <div class="card dashboard-card">
+        <h5 class="card-title">📈 Progress</h5>
+        <p class="card-text">Monitor your learning journey.</p>
+        <a href="/progress" class="btn btn-outline-primary">Open</a>
+      </div>
+    </div>
+
+    <!-- Forums -->
+    <div class="col-md-4">
+      <div class="card dashboard-card">
+        <h5 class="card-title">💬 Forums</h5>
+        <p class="card-text">Join discussions with peers.</p>
+        <a href="/forums" class="btn btn-outline-primary">Open</a>
+      </div>
+    </div>
+
+    <!-- Study Groups -->
+    <div class="col-md-4">
+      <div class="card dashboard-card">
+        <h5 class="card-title">👥 Study Groups</h5>
+        <p class="card-text">Collaborate with your peers in focused groups.</p>
+        <a href="/groups" class="btn btn-outline-primary">Open</a>
+      </div>
+    </div>
+
+
+    <!-- Collaboration -->
+    <div class="col-md-4">
+      <div class="card dashboard-card">
+        <h5 class="card-title">🤝 Collaboration</h5>
+        <p class="card-text">Work together on shared tasks and goals.</p>
+        <a href="/collaboration" class="btn btn-outline-primary">Open</a>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<!-- Floating Action Button with Tooltip -->
+<a href="/new-group" class="fab" data-bs-toggle="tooltip" data-bs-placement="left" title="Create New Group">+</a>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<h3>🔒 Forgot Password</h3>
+<form method="POST" action="/forgot">
+  <div class="mb-3">
+    <label class="form-label">Enter your email</label>
+    <input type="email" class="form-control" name="email" required>
+  </div>
+  <button class="btn btn-warning">Reset Password</button>
+</form>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<h3>💬 Discussion Forums</h3>
+<form class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">New Post</label>
+    <textarea class="form-control" rows="3" placeholder="Write your message"></textarea>
+  </div>
+  <button class="btn btn-primary">Post</button>
+</form>
+
+<h4 class="mt-4">Recent Posts</h4>
+<div class="card mb-2">
+  <div class="card-body">How do we structure the project?</div>
+</div>
+<div class="card mb-2">
+  <div class="card-body">Anyone finished the reading list?</div>
+</div>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<h3>👥 Study Groups</h3>
+<form class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Group Name</label>
+    <input type="text" class="form-control" placeholder="Enter group name">
+  </div>
+  <button class="btn btn-success">Create Group</button>
+</form>
+
+<h4 class="mt-4">Existing Groups</h4>
+<ul class="list-group">
+  <li class="list-group-item">Math Study Group</li>
+  <li class="list-group-item">Research Collaboration</li>
+</ul>
+{% endblock }
+
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="height: 80vh;">
+  <div class="card shadow p-4" style="width: 100%; max-width: 400px; border-top: 5px solid #6a1b9a;">
+    <h3 class="text-center mb-4" style="color: #6a1b9a;">🔑 Login to GSRA</h3>
+    <form method="POST" action="/login">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" name="password" id="password" placeholder="••••••••" required>
+        <div class="form-check mt-2">
+          <input class="form-check-input" type="checkbox" id="showPassword">
+          <label class="form-check-label" for="showPassword">Show Password</label>
+        </div>
+      </div>
+      <button class="btn w-100" style="background-color: #6a1b9a; color: white;">Login</button>
+    </form>
+    <div class="mt-3 text-center">
+      <a href="/forgot" class="text-decoration-none" style="color: #6a1b9a;">Forgot Password?</a><br>
+      <span class="text-muted">No account?</span> <a href="/signup" class="text-decoration-none" style="color: #6a1b9a;">Sign up</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById("showPassword").addEventListener("click", function () {
+  const pwd = document.getElementById("password");
+  pwd.type = this.checked ? "text" : "password";
+});
+</script>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<h3>➕ Create New Group</h3>
+<form class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Group Name</label>
+    <input type="text" class="form-control" placeholder="Enter group name">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" rows="3" placeholder="Describe the group"></textarea>
+  </div>
+  <button class="btn btn-primary">Create</button>
+</form>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<h3>🔔 Notifications</h3>
+<ul class="list-group mt-3">
+  <li class="list-group-item">New study group created</li>
+  <li class="list-group-item">Reading list updated</li>
+  <li class="list-group-item">Forum reply received</li>
+</ul>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 500px; border-top: 5px solid #6a1b9a;">
+    <h3 class="text-center mb-4" style="color: #6a1b9a;">👤 Profile</h3>
+    <form method="POST" action="/profile">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Name</label>
+        <input type="text" class="form-control" name="name" placeholder="Enter your name" value="{{ user }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" class="form-control" name="email" placeholder="Enter your email">
+      </div>
+      <button class="btn w-100" style="background-color: #6a1b9a; color: white;">💾 Save Profile</button>
+    </form>
+    <div class="mt-3 text-center">
+      <a href="/logout" class="btn btn-outline-danger w-100">🚪 Logout</a>
+    </div>
+  </div>
+</div>
+{% endblock }
+
+{% extends "base.html" %}
+{% block content %}
+<h3>📈 Progress Tracking</h3>
+<table class="table table-striped mt-3">
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Status</th>
+      <th>Deadline</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Complete Flask Setup</td>
+      <td>✅ Done</td>
+      <td>Nov 10</td>
+    </tr>
+    <tr>
+      <td>Build Reading List Page</td>
+      <td>⏳ In Progress</td>
+      <td>Nov 15</td>
+    </tr>
+  </tbody>
+</table>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<h3>📖 Reading Lists</h3>
+<form class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Add Book/Article</label>
+    <input type="text" class="form-control" placeholder="Enter title">
+  </div>
+  <button class="btn btn-primary">Add to List</button>
+</form>
+
+<h4 class="mt-4">Current Reading List</h4>
+<ul class="list-group">
+  <li class="list-group-item">Flask Web Development</li>
+  <li class="list-group-item">Python for Data Analysis</li>
+</ul>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="height: 80vh;">
+  <div class="card shadow p-4" style="width: 100%; max-width: 400px; border-top: 5px solid #6a1b9a;">
+    <h3 class="text-center mb-4" style="color: #6a1b9a;">📝 Sign Up</h3>
+    <form method="POST" action="/signup">
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" name="name" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" name="email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" name="password" required>
+      </div>
+      <button class="btn w-100" style="background-color: #6a1b9a; color: white;">Sign Up</button>
+    </form>
+    <div class="mt-3 text-center">
+      <span class="text-muted">Already have an account?</span> <a href="/login" style="color: #6a1b9a;">Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+</body>
+</html>

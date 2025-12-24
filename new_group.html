@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>➕ Create New Group</h3>
+<form class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Group Name</label>
+    <input type="text" class="form-control" placeholder="Enter group name">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" rows="3" placeholder="Describe the group"></textarea>
+  </div>
+  <button class="btn btn-primary">Create</button>
+</form>
+{% endblock %}
